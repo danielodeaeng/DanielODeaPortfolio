@@ -39,28 +39,6 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Active navigation link highlighting
-window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    let current = '';
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= (sectionTop - 200)) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
-});
-
 // Scroll animations
 const observerOptions = {
     threshold: 0.1,
@@ -357,14 +335,11 @@ preloader.className = 'preloader';
 preloader.innerHTML = '<div class="preloader-spinner"></div>';
 document.body.appendChild(preloader);
 
-// Hide preloader when page is loaded
 window.addEventListener('load', () => {
+    preloader.classList.add('hidden');
     setTimeout(() => {
-        preloader.classList.add('hidden');
-        setTimeout(() => {
-            preloader.remove();
-        }, 500);
-    }, 1000);
+        preloader.remove();
+    }, 500);
 });
 
 // Smooth reveal animations for sections
@@ -653,7 +628,7 @@ window.addEventListener('load', () => {
                 'Automation/Robotics Engineer',
                 'PLC Programmer',
                 'HMI &amp; SCADA Developer ',
-                '3D printing &amp; CAD enthusiest',
+                '3D printing &amp; CAD enthusiast',
                 'Team Player',
                 'Kinesthetic Learner',
                 'Problem Solver',
